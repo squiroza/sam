@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un mensaje para Daniveth 💌</title>
+<style>
+:root{--bg:#fff1f5;--card:#ffffff;--text:#3b1f2b;--accent:#ff4d85;--accent2:#ffb3cd;--muted:#8a5a6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1017;--card:#2b1722;--text:#ffe8f0;--accent:#ff6b9a;--accent2:#7a2f4d;--muted:#d9a3b8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1017;--card:#2b1722;--text:#ffe8f0;--accent:#ff6b9a;--accent2:#7a2f4d;--muted:#d9a3b8;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card{background:var(--card);border-radius:24px;padding:32px 24px;width:min(92vw,420px);text-align:center;box-shadow:0 10px 40px rgba(255,77,133,.25);position:relative;z-index:2;min-height:340px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
+h1{font-size:2rem;margin:0;line-height:1.2}
+p{margin:0;color:var(--muted);font-size:1.05rem}
+.big{font-size:3.4rem}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;background:var(--accent);color:#fff;font-size:1.05rem;transition:transform .15s}
+button:active{transform:scale(.94)}
+button.alt{background:var(--accent2);color:var(--text)}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:56px}
+.hidden{display:none}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.heart{position:fixed;bottom:-40px;font-size:24px;z-index:1;animation:up linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div id="s0">
+    <div class="big">👋</div>
+    <h1>Hola, Daniveth, tengo un mensaje para ti</h1>
+    <p>Es importante. Bueno, más o menos.</p>
+    <div class="row"><button id="go">Ver mensaje</button></div>
+  </div>
+
+  <div id="s1" class="hidden">
+    <div class="big">😍</div>
+    <h1>Qué guapa estás, Daniveth</h1>
+    <p>y además…</p>
+    <div class="row"><button id="next1">¿y además qué?</button></div>
+  </div>
+
+  <div id="s2" class="hidden">
+    <div class="big">☀️</div>
+    <h1>¡Lindo día, Daniveth!</h1>
+    <p>Que hoy todo te salga bonito, como tú.</p>
+    <div class="row"><button id="next2">Quiero otro piropo</button></div>
+  </div>
+
+  <div id="s3" class="hidden">
+    <div class="big">💘</div>
+    <h1 id="piropo">…</h1>
+    <div class="row">
+      <button id="otro">Otro piropo</button>
+      <button class="alt" id="next3">Ya, ¿qué más?</button>
+    </div>
+  </div>
+
+  <div id="s4" class="hidden">
+    <div class="big">🥺</div>
+    <h1>¿Te hice sonreír aunque sea tantito?</h1>
+    <div class="row" id="arena" style="position:relative;width:100%;height:90px">
+      <button id="si">Sí 😊</button>
+      <button class="alt" id="no">No</button>
+    </div>
+  </div>
+
+  <div id="s5" class="hidden">
+    <div class="big">🎉</div>
+    <h1>¡Misión cumplida!</h1>
+    <p>Entonces, Daniveth, ¿un café y me cuentas qué tal tu día? ☕</p>
+  </div>
+</div>
+
+<script>
+var piropos=[
+ "Eres como mi código favorito: compilas a la primera y no tienes bugs 😌",
+ "Si fueras un servidor, serías el único con 100% de uptime en mi corazón 💻",
+ "No soy Google, pero tengo todo lo que buscas… bueno, casi 😏",
+ "Contigo hasta el Wi-Fi lento se siente rápido ✨",
+ "Eres la única excepción que no quiero manejar con try/catch 💘",
+ "Me haces perder el hilo… y no quiero encontrarlo 🧵",
+ "Tu sonrisa debería ser patrimonio de la humanidad 😁",
+ "Si la belleza fuera un lenguaje, tú ya serías fluida desde el día uno 🌸",
+ "No sé tú, pero yo ya te puse en favoritos ⭐",
+ "Contigo no necesito modo oscuro: ya brillas por los dos 🌟"
+];
+var i=-1;
+function show(id){["s0","s1","s2","s3","s4","s5"].forEach(function(x){var e=document.getElementById(x);e.classList.add("hidden");e.classList.remove("pop")});var el=document.getElementById(id);el.classList.remove("hidden");el.classList.add("pop")}
+function hearts(n){var em=["💖","💘","🌸","✨","💕"];for(var k=0;k<n;k++){(function(){var h=document.createElement("div");h.className="heart";h.textContent=em[Math.floor(Math.random()*em.length)];h.style.left=Math.random()*100+"vw";h.style.fontSize=(16+Math.random()*24)+"px";h.style.animationDuration=(3+Math.random()*3)+"s";document.body.appendChild(h);setTimeout(function(){h.remove()},6500)})()}}
+function nuevo(){var j;do{j=Math.floor(Math.random()*piropos.length)}while(j===i);i=j;document.getElementById("piropo").textContent=piropos[i];hearts(6)}
+document.getElementById("go").onclick=function(){show("s1");hearts(14)};
+document.getElementById("next1").onclick=function(){show("s2");hearts(10)};
+document.getElementById("next2").onclick=function(){show("s3");nuevo()};
+document.getElementById("otro").onclick=nuevo;
+document.getElementById("next3").onclick=function(){show("s4")};
+document.getElementById("si").onclick=function(){show("s5");hearts(40)};
+var no=document.getElementById("no"),arena=document.getElementById("arena");
+function huir(e){if(e&&e.preventDefault)e.preventDefault();var a=arena.getBoundingClientRect(),b=no.getBoundingClientRect();no.style.position="absolute";var x=Math.random()*(a.width-b.width),y=Math.random()*(a.height-b.height+60)-20;no.style.left=x+"px";no.style.top=y+"px"}
+no.addEventListener("mouseover",huir);no.addEventListener("touchstart",huir,{passive:false});no.addEventListener("click",huir);
+</script>
+</body>
+</html>
